@@ -23,15 +23,38 @@ if (menuToggle && navLinks) {
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const form = document.getElementById("contactForm");
-form?.addEventListener("submit", event => {
+form?.addEventListener("submit", async event => {
   event.preventDefault();
   if (!form.reportValidity()) return;
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const service = document.getElementById("service").value;
-  const message = document.getElementById("message").value.trim();
-  const subject = encodeURIComponent(`${service} enquiry from ${name}`);
-  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\nProject details:\n${message}`);
-  document.getElementById("formNote").textContent = "Opening your email application...";
-  window.location.href = `mailto:abhaykumar82075@gmail.com?subject=${subject}&body=${body}`;
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  const formNote = document.getElementById("formNote");
+  const originalButtonText = submitButton.innerHTML;
+  submitButton.disabled = true;
+  submitButton.innerHTML = "Sending...";
+  formNote.textContent = "Sending your enquiry securely. Please wait...";
+  formNote.style.color = "#66718a";
+
+  try {
+    const response = await fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { "Accept": "application/json" }
+    });
+    const result = await response.json();
+
+    if (!response.ok || result.success === false) {
+      throw new Error(result.message || "The message could not be sent.");
+    }
+
+    formNote.textContent = "Thank you! Your enquiry has been sent successfully. I will get back to you soon.";
+    formNote.style.color = "#16834a";
+    form.reset();
+  } catch (error) {
+    formNote.textContent = "Sorry, your message could not be sent right now. Please email abhaykumar82075@gmail.com directly.";
+    formNote.style.color = "#b42318";
+  } finally {
+    submitButton.disabled = false;
+    submitButton.innerHTML = originalButtonText;
+  }
 });

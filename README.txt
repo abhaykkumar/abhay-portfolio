@@ -15,5 +15,6 @@ BEFORE PUBLISHING:
 - Replace the generic LinkedIn and GitHub profile URLs with your actual profile URLs.
 - Add your live domain in the canonical link in index.html.
 - Confirm the resume and profile photo are the versions you want public.
-- Add a real backend/email service if you want enquiries submitted without opening the visitor's email application.
+- Contact form uses FormSubmit AJAX to email enquiries to abhaykumar82075@gmail.com. On the first live submission, FormSubmit may send an activation email to that inbox; open it and confirm the activation before expecting ongoing enquiry delivery.
+- Form submission requires an internet connection and FormSubmit availability. Test the form after publishing. Do not treat the on-page success message as proof of delivery until the recipient inbox is checked.
 - Advertising campaign management, tracking and results depend on account access, budget, approvals and campaign setup.

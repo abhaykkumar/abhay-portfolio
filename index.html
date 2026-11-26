@@ -133,13 +133,16 @@
    <a class="contact-email" href="mailto:abhaykumar82075@gmail.com">abhaykumar82075@gmail.com <span>↗</span></a>
    <div class="contact-links"><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
   </div>
-  <form class="contact-form" id="contactForm">
+  <form class="contact-form" id="contactForm" action="https://formsubmit.co/ajax/abhaykumar82075@gmail.com" method="POST">
    <label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Enter your name" required>
+   <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0" >
+   <input type="hidden" name="_subject" value="New portfolio enquiry — Abhay Kumar">
+   <input type="hidden" name="_template" value="table">
    <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
    <label for="service">What do you need?</label><select id="service" name="service"><option>Website / Frontend Development</option><option>Backend / Web Application</option><option>SEO / Meta Tags</option><option>Meta Ads / Google Ads</option><option>Website Redesign / Maintenance</option><option>Other</option></select>
    <label for="message">Project details</label><textarea id="message" name="message" rows="4" placeholder="A few details about your project..." required></textarea>
    <button class="btn btn-primary form-submit" type="submit">Send enquiry <span>↗</span></button>
-   <p class="form-note" id="formNote">This opens your email app with your enquiry pre-filled. No message is stored on this website.</p>
+   <p class="form-note" id="formNote" role="status" aria-live="polite">Your message will be sent directly to Abhay by email.</p>
   </form>
  </div>
 </section>
